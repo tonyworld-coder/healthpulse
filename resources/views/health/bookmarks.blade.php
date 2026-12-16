@@ -1,0 +1,6 @@
+@extends('health.layout')
+@section('title', 'Your saved reads')
+@section('content')
+<section class="hp-page-hero"><div class="hp-container"><span class="hp-eyebrow">YOUR PERSONAL READING CORNER</span><h1>Good reads.<br><span>Saved for later.</span></h1><p>Pick up where your curiosity left off.</p><a class="hp-link" href="{{ route('dashboard') }}">← Back to dashboard</a></div></section>
+<section class="hp-section hp-container"><div class="hp-card-grid">@forelse($articles as $article)<div>@include('health.partials.card', ['article' => $article])<form method="POST" action="{{ route('bookmarks.toggle', $article) }}" class="hp-bookmark-remove">@csrf<button class="hp-text-button" type="submit" aria-label="Remove {{ $article->title }} from saved articles">Remove from saved reads ×</button></form></div>@empty<div class="hp-empty"><h2>A space for your next discovery.</h2><p>Save an article while reading and find it here whenever you need it.</p><a class="hp-button" href="{{ route('blog.index') }}">Explore the journal <span aria-hidden="true">↗</span></a></div>@endforelse</div><div class="hp-pagination">{{ $articles->links() }}</div></section>
+@endsection

@@ -1,0 +1,486 @@
+[
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\.env",
+    "Hash": "BE74C50A15B6782F6B7E22D31AEB4A0E71F4AA475997D2E017E4AA4CDBE9BAED"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\composer.json",
+    "Hash": "96E7DE3DC87AC1759E1B7774DEF63816ADF7A4F49ADFDBDCAF833CD84990C4E0"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\composer.lock",
+    "Hash": "07E702093DA5551D91CF4EEBCA1988E9F6EFBCC045B0F1428A302B3DB39A9A15"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\package.json",
+    "Hash": "2386E35078069B91CE53B65829F6E63265CC99452CC6C9A70C2957585C8FE584"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\package-lock.json",
+    "Hash": "2DA7601E7CF4E2B6A649CDD608F56504887EBBA4DBE722778B913BE9067D96C5"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\database\\database.sqlite",
+    "Hash": "38C4251C77879FE6BF90D2B6931BC3C05BF9A0B4F84DA5E2121F32E3312BE24B"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\.phpunit.result.cache",
+    "Hash": "8897D95455017BD00C944E90380EA4D72573D1541A557938BC0CAD7B274C37E6"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Console\\Commands\\CreateAdmin.php",
+    "Hash": "1DC7669A2B064229E2556CC8DA392F55ACBF8D07A2C9144EAA48167E33D5C249"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\AdminController.php",
+    "Hash": "C1C3486C3475E9D964B739C6930B6022ED0FBAF39EE8EE8CA5E00C9F3BAB2224"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\BlogController.php",
+    "Hash": "CA43A0D0CC1B72C3D6BB48BA7895348FFBC2CE7C7889359686A575E3D58D0C48"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Controller.php",
+    "Hash": "25D1C1EF8E6CC8A376553FAACFBA2B07D9DFAEE9BDBB84F14F77517580E9DEB1"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\ProfileController.php",
+    "Hash": "B3EB1AB7CE757022BB5292C9FE92EB18C62B7B21F66956BBF6478F310012D1F2"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Auth\\AuthenticatedSessionController.php",
+    "Hash": "AAEA7217B1EEEAA061B07C4E820D995FE180E6816E5866A62295C2F6F0C12F4B"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Auth\\ConfirmablePasswordController.php",
+    "Hash": "7322CE4E2CCDF76D1583CD84D27F5708436FFC91D7D00EE7ABBDE40F3E403BA7"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Auth\\EmailVerificationNotificationController.php",
+    "Hash": "24D5704B7534AD365800A33E7C537BF63467F1271C4BC801B351C8A05A77E5B9"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Auth\\EmailVerificationPromptController.php",
+    "Hash": "6B5B4B75FC25C43C1B31106F63F7B1F854B729527B2F5C067F122F4857F85E3A"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Auth\\NewPasswordController.php",
+    "Hash": "64300FF2989BAEB1924C6B0D698CDCD189796ED45D5B14135A03C4607E4007AF"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Auth\\PasswordController.php",
+    "Hash": "81F68E0AA74F66038082364499DDE9A1B1D93CA961448BD8B46BC77AA17117FD"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Auth\\PasswordResetLinkController.php",
+    "Hash": "82A07FEE8B04223BF3587E5D3458DE77275335104EFA304AAF9E4A2DAD1DEA8C"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Auth\\RegisteredUserController.php",
+    "Hash": "C45DB5A3EA6C64A97AD08D129B0C1BB47BC35E98BC475E2B67B3DF045ECF97D4"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Controllers\\Auth\\VerifyEmailController.php",
+    "Hash": "5F6080A239709740135D9138085CEB1857C5570A0FEA35E62C976FC90929631E"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Middleware\\SecurityHeaders.php",
+    "Hash": "3A05928B31A5B4E55356C7805226C8523FDD2C891B41106059A0B6172762CE03"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Requests\\ProfileUpdateRequest.php",
+    "Hash": "720B4E00A5F02025C8448FD8A3BAC93EB0E55A64D5FF861581B6A00C26DFD871"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Http\\Requests\\Auth\\LoginRequest.php",
+    "Hash": "8AEC721FB93CEEF680B469E4C6B210129EE40742EE0DC778AEEFAF8ED063B9D4"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Models\\Article.php",
+    "Hash": "B84ACDC869A141EBE56786A2E8C1861968DF985FAF017434766491B0C7717331"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Models\\Category.php",
+    "Hash": "DB5429A381EFCC3B1ECFB6278B7D21B5F8771A548B722F71A2D069203462BF16"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Models\\Comment.php",
+    "Hash": "AE51C150548798041FD7BF5BD0754BCEF29354F49775C34799EA35045950BA26"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Models\\Contact.php",
+    "Hash": "8E5AD15F2DC64F7E170B762DFB70CA1DFA8B7B401CDCA711CBC67346E91599A0"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Models\\Subscriber.php",
+    "Hash": "0D7D66AD7E1B9BD586C83150B2591C98621CB1B630195CF10C55809A4C3776A5"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Models\\Tag.php",
+    "Hash": "AB5FCBC5684713145365D13D77C3AA4677A776D049445064CB2FFF7503872969"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Models\\User.php",
+    "Hash": "16B28F30F026CB4030AF9E8E2785549D68CF7ECCAB8F13A59F83AF68EAB55BA3"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\Providers\\AppServiceProvider.php",
+    "Hash": "CAF306EF6A25A547BBB7EDD5508A39B51C365083EB6DD58378CF2242018E94C7"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\View\\Components\\AppLayout.php",
+    "Hash": "C57C4AC36E5603CA09B66674A3A01B427528948ECF1F7A93D06D52818D9319B5"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\app\\View\\Components\\GuestLayout.php",
+    "Hash": "35663740CD39DC5F726B24E402BABB41D0AF62E09567C0E717235586FA3D9F80"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\app.php",
+    "Hash": "78DCD36B226FD7B24057CB95F567CB6E96561C2406653892D8AEF6DCEA8461E4"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\auth.php",
+    "Hash": "C7E204E9785C9F596D66FB884B493F658F2327F157646BDB4088EFD6B3A7773F"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\cache.php",
+    "Hash": "B8BCF382283330B94C0A602FF06452DE819041EA709E28EEA5065D51D1D7D085"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\database.php",
+    "Hash": "06759B7B36B8641E9025FE03DD728970C4CB02D5B58FF709CBB0649987B4BFC2"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\filesystems.php",
+    "Hash": "BA7060D7A23E490C3CE830656F6D24AD3CCF5B868E3293F2A12E411959DC5635"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\logging.php",
+    "Hash": "299EC1BA5B5A803C8E20F666AE7628E442E856CC2FF7AC9E2ADB17B97E8AD63B"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\mail.php",
+    "Hash": "C43FF49A31C5F32CE21EB7159F2A4B3CD2F4074EAED5838D265646DBFEDD3474"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\permission.php",
+    "Hash": "4538B98A34BB4E2EDD842FDEF04F4B4C815286F70D728305D6AB8E50ABDBE983"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\queue.php",
+    "Hash": "6101774DA7C8B79AF46D0028F2B8B31A484C3F7EDA10B76E5B27B6093AD364A4"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\sanctum.php",
+    "Hash": "F8AE35944312702E9004765C753E16EC8B0CB0A7BCC3F379EFA250BFD7A53753"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\services.php",
+    "Hash": "8258C4487EB1D73A97E569EB0E411E3F25368044812DF4CBA807860432BE1D92"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\config\\session.php",
+    "Hash": "F2E75E189021597E29940C0859C00C3088EC591E403768FFF5143C5687A80F59"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\routes\\api.php",
+    "Hash": "5D73211BE1B9F5C183CF2FA7D4A73525FB3E6BBA21C75766A209B5A7C977A7C8"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\routes\\auth.php",
+    "Hash": "FBA3822845D467571F39C1905743D9BCE53FA495EE2ABFA7E7E92CCF4BF720A0"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\routes\\console.php",
+    "Hash": "9ADCCC33E7DD400683E434774077C7FDB2F299C5712CEDF16A43FDF56F2850FA"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\routes\\web.php",
+    "Hash": "37077582298E996E0419EBEED08A09CEBBC294624577143083B04B7F9811064A"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\css\\app.css",
+    "Hash": "CC1A7AD0D019DDB1D32D0ECB588BA0AC26CE41D8625DD6C366348B25F83A28EC"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\css\\healthpulse.css",
+    "Hash": "0AD8637B85997E146B0D39E5EF8C3362D9B8D01CB3B2288920DDB02B4F357EE4"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\js\\app.js",
+    "Hash": "EF2D6F5DB880DB7AA4407C2D3930E6CA3C298AE19182AECEAE5B4B889FF284F4"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\js\\bootstrap.js",
+    "Hash": "6FD9FC82E68FA915A882F4E227B9FAACBE7BFD66CB953C628840E83BDA6B72F4"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\dashboard.blade.php",
+    "Hash": "C7E4317632AE396D16B610217A57C93C82637E67362E686AD5CE2C6B315773CC"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\welcome.blade.php",
+    "Hash": "E50E41602994840B788471625FEC54A4DB6138EC971BE05CFDFBA40DAF906C22"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\admin\\article-form.blade.php",
+    "Hash": "013747644F70FF3F428271FC6E97F2678E5FB73F29C57DBB33CB3A1469BA9437"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\admin\\articles.blade.php",
+    "Hash": "DB748933DF21C05D3C77B86A5D24527222F194C0496AB02949C7152A790AF72D"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\admin\\comments.blade.php",
+    "Hash": "B7517A6D7F5A8EFACE60F391100C51C81DFF13E16A82F5033CB40FF297635A46"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\admin\\dashboard.blade.php",
+    "Hash": "C32DF389229CE581C6EDC8AEF67D5BAE94F165A79741E974F3656E1280729C41"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\admin\\records.blade.php",
+    "Hash": "BEC1332959DADA9955F25C8A5CEF5522132EA00FCDBAD71448CEADD6E21A01E3"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\admin\\taxonomies.blade.php",
+    "Hash": "9390B01529E97E3AF3C2DC77B74B4704A265DB65BC3C74B1946678664F74682D"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\auth\\confirm-password.blade.php",
+    "Hash": "9ECE17FF21C1386FFFB358C88840633A1CD1310646F1BAC1CDEA8CE644BDDAC6"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\auth\\forgot-password.blade.php",
+    "Hash": "125AD1D6CB5ABB68B99EDC7609503F8D12FCA9583DCC1F612A2466866A68701E"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\auth\\login.blade.php",
+    "Hash": "3940A74C00CD3E48B223497B159B42CF0BB33AAA0A6AF50BA0FE0F98CCA8180B"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\auth\\register.blade.php",
+    "Hash": "D12A7E688C3EA2D7D418A0CF2FB32978921AC280E3063F751260423081D75C6A"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\auth\\reset-password.blade.php",
+    "Hash": "5538223153EBF6C589639CA7C089093F5B91D9EDB2EFF781D4D4B536D11EF753"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\auth\\verify-email.blade.php",
+    "Hash": "F20F99B5F219C7A45317030110B4FD8C3187D04D0273259BF6E81944D91CCD3B"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\application-logo.blade.php",
+    "Hash": "AD0B1C3FA2A891293A2AE718B41A10879D53E88D26F892A20DB2774C6661FC60"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\auth-session-status.blade.php",
+    "Hash": "380B89BA08F51FF4C48C0800A841184FD7D9EEBAB702803CEB1D2BFFB58E5BA8"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\danger-button.blade.php",
+    "Hash": "FE2ECAFDFDF06BB56590382D6D7D225AB379BD6780FAD24E3ACC86477B0C082D"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\dropdown-link.blade.php",
+    "Hash": "F9EFED8927F37B4B1AFCA34AF9924296BA4A85350E77CDBFC26C340C06CD955D"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\dropdown.blade.php",
+    "Hash": "D8D952C42A7F7E0C02E515FF3CEAC49E5305A4499402CE0E4E6988CFBACBB026"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\input-error.blade.php",
+    "Hash": "69BF80900CE564877E82CA3736A2336549A92AFB8650A065BE9050A94A599733"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\input-label.blade.php",
+    "Hash": "AE90330137FF955F0717DE778BD134622926F67807339DDA043D27ED2C42DA69"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\modal.blade.php",
+    "Hash": "0DE169405687F6E304D739B73DCDB87A86C44942AB668129BB0E1FFE13ABC767"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\nav-link.blade.php",
+    "Hash": "68DD26A311758EA91CD58C4EB5B495929B0B64788B486429D92E34922BFD700A"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\primary-button.blade.php",
+    "Hash": "48D3A3B0D0E12960450B6AC3C15D1DE54F73E67F2AF10E92C5E2B1D5A3A54AF5"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\responsive-nav-link.blade.php",
+    "Hash": "0AD49BC6202148F9A914D5379154C25F27B43149A0ED2774F38E3047A57E907B"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\secondary-button.blade.php",
+    "Hash": "52266B595818C878CA31AC1C3A3C1ADA0977A0E0FB71A9DB7DA9FB215E5A8932"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\components\\text-input.blade.php",
+    "Hash": "C0609F835D26F47C2C6235B9F845A19FBC29F288B95E4B572C8D0FEB5710EE97"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\health\\about.blade.php",
+    "Hash": "33EC9DF89BFF3FD1FE367503489EBDA46C3FFBBAC7F126C11362C84987E1E81A"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\health\\bmi.blade.php",
+    "Hash": "E4D803EA2B0A011500C27787660C2DC0BC2C40AEA22ED4F79143B53E97932614"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\health\\bookmarks.blade.php",
+    "Hash": "8B74BB07262E18C4CB23E3ECA64AEAF248C26790DA18F7FCD8278DF6188EBC6E"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\health\\contact.blade.php",
+    "Hash": "66C9B5A76AAB6FC5048F73984CBAE100F23823BDC57F4C6F1CAC5D904C10C9B5"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\health\\home.blade.php",
+    "Hash": "8722D570F86E0D391FAC3EB8D5B46A815480EE98AE4ED61D1E73A838AB049657"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\health\\index.blade.php",
+    "Hash": "1D085D3985BE5C087860DA80B557BC658A1D37BB13BFB3CEB68CA5ED7556578A"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\health\\layout.blade.php",
+    "Hash": "0379CAAC79205097406134F269632E38CE782B0016D4241611B9F9A39B70A827"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\health\\show.blade.php",
+    "Hash": "F7ED8AC8F6A9120D423C351D7DCC5CD6A260DF93579BF916A8DA8CC585E4141C"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\health\\partials\\card.blade.php",
+    "Hash": "E5223D2DFE48CD5446F9B86C5ABA9B8DF97BD58516EC31C8D41B6B1116D304FE"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\layouts\\app.blade.php",
+    "Hash": "9BB7C0A045B2F1286FF71B2D0927838E013C753C27A3957E66C99685C41B9990"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\layouts\\guest.blade.php",
+    "Hash": "C22B485F8AC7E05A3B65C9A30CD73DD94A85D73A13AE11F80813E70A8C855B8C"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\layouts\\navigation.blade.php",
+    "Hash": "C571EEC74A63DA697A8302F98CADE89D74798B9177DEDCEE7D392E974E859F88"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\profile\\edit.blade.php",
+    "Hash": "37EECD8407F2580B41E7C8533EEEFEBFEEF9070317F9AC924607AA32A4F0F001"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\profile\\partials\\delete-user-form.blade.php",
+    "Hash": "7D2991EBD38EE627620C6A95A7F58CC5B4C408FA279E460D108BAA7663BEE33C"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\profile\\partials\\update-password-form.blade.php",
+    "Hash": "1838F20B3D1B16C8D85AC4D3A87C2E7DD940A8B2484D68463A01B242F891CD98"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\resources\\views\\profile\\partials\\update-profile-information-form.blade.php",
+    "Hash": "BB9A00CE8885915857508106B5451FF69A809C09D05C8BF5AC6752F1E4E3D58F"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\TestCase.php",
+    "Hash": "C7C209F5579C42647C1F7B2A79AC828E8B54AC62A98442045A6E94FA2C0D0EBC"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Feature\\ExampleTest.php",
+    "Hash": "FB548B2E940F84257B5376577B2323D77F8EC1A8867555CBDEFC95A57CB50735"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Feature\\HealthPulseTest.php",
+    "Hash": "60575521273D9430FC781BE79955661245E4948AED2F64C7F5F09219073CDF2E"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Feature\\ProfileTest.php",
+    "Hash": "3138E455512864A42AC6E16AF1FB75760B113E9CFAB0684119048F1393941544"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Feature\\Auth\\AuthenticationTest.php",
+    "Hash": "08685BDECDF5C6C8050FAA59EBBE8EC6EF4204ABEA7D7493572F541EAD16B601"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Feature\\Auth\\EmailVerificationTest.php",
+    "Hash": "EE9FE6E9DF4A60968A0857D3A2EA6B5D79248308DB0B8A4844CE094C1D89143C"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Feature\\Auth\\PasswordConfirmationTest.php",
+    "Hash": "255E0C8D39D61CDE86A497FA845AAE4E0A4F593F83D4C3591E8F149E68E696E3"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Feature\\Auth\\PasswordResetTest.php",
+    "Hash": "F75BCD779CA08AFDB388E6A7F7ABAA1E3C358815A863DE5F2EA239B9203EF1B5"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Feature\\Auth\\PasswordUpdateTest.php",
+    "Hash": "B27324BA50657F96D4AE98B15C413E0B0C5C475D84120B983227BE70BC6189B2"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Feature\\Auth\\RegistrationTest.php",
+    "Hash": "135A9AEF837BCC12BFCD82C9B43B80ECA7063D7C9687453EB0C10976D062CFBB"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\tests\\Unit\\ExampleTest.php",
+    "Hash": "FFACAE5C1A2A44C809420AF5B3B404910DA1B12167D58764DAC6D10B8BA8CFAF"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\database\\migrations\\0001_01_01_000000_create_users_table.php",
+    "Hash": "10D79883BC08CE46510F9AD8B1830B4D06D586DC56AE2C8BAC3B3E491F69A90F"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\database\\migrations\\0001_01_01_000001_create_cache_table.php",
+    "Hash": "2CA8398390ECEF8EAF72AEAC7FEFCE67F7DE631B6F2EC7B7081C8DB8953215DC"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\database\\migrations\\0001_01_01_000002_create_jobs_table.php",
+    "Hash": "7C9C712ADF4091C87BF2612F4D0DCCDFA1DF4501553E4AC068B83D7BD5462FA5"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\database\\migrations\\2026_12_16_000100_create_healthpulse_tables.php",
+    "Hash": "116FDD52120E616584CA32315F8F53DFA98F5C9F2D05CA52C4FE9E035E175FCC"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\database\\migrations\\2026_12_16_011737_create_permission_tables.php",
+    "Hash": "9BE723CEC2A8625506C8E0073A4BBABCA1FBB08DBBBFB67AB55FE3E93D7298F0"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\database\\migrations\\2026_12_16_011745_create_personal_access_tokens_table.php",
+    "Hash": "C81ECDE85EA5072188C468DCAF79776728B6EB8F684D63FC0D88A4908484CA75"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\bootstrap\\cache\\.gitignore",
+    "Hash": "240A3E0D37D2E86B614063F5347EB02D4F99CA6C254DE6B82871FF8D95532A7D"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\bootstrap\\cache\\packages.php",
+    "Hash": "A19020ABC29C62EC5785DAB73E47A8255B476BA265BBAC6800B5B9642F47E978"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\bootstrap\\cache\\services.php",
+    "Hash": "67035C0B072062B3DB72E5046305DFE4A81B37988E553B7F9D067C446CBFC596"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\public\\build\\manifest.json",
+    "Hash": "02960E8A6D3FA86A063BF062B7B7CC1ED0DEC83909D94348E8A03DF6E9A69137"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\public\\build\\assets\\app-Cth6WXeQ.css",
+    "Hash": "500DE983A67EECA02326FC9C2A4EE62AB42A8833B99CE5649F56A46CE09B8761"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\public\\build\\assets\\app-Dp5cAQqk.js",
+    "Hash": "88D9A53D97EE71F9CCFE03121843D793582063149BC127B50226D8DF7C5A3914"
+  },
+  {
+    "Path": "C:\\laragon\\www\\healthpulse\\public\\build\\assets\\healthpulse-it-w0LgY.css",
+    "Hash": "598B32EFF656273CEB54FBE7D283315FF5EFF18B130098D89DE383C3992425CC"
+  }
+]

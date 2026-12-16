@@ -1,0 +1,39 @@
+@extends('health.layout')
+@section('title', $article->meta_title ?: $article->title)
+@section('description', $article->meta_description ?: $article->excerpt)
+@section('content')
+<progress class="hp-reading-progress" id="reading-progress" value="0" max="100" aria-label="Article reading progress">0%</progress>
+<section class="hp-article-header hp-container"><nav class="hp-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span><a href="{{ route('blog.index') }}">Journal</a><span aria-hidden="true">/</span><span>{{ $article->category?->name ?? 'Wellbeing' }}</span></nav><a class="hp-pill" href="{{ route('blog.index', ['category' => $article->category?->slug]) }}">{{ $article->category?->name ?? 'Wellbeing' }}</a><h1>{{ $article->title }}</h1><p class="hp-article-excerpt">{{ $article->excerpt }}</p><div class="hp-article-byline"><div class="hp-author-avatar" aria-hidden="true">HP</div><div><strong>{{ $article->author?->name ?? 'HealthPulse Editorial' }}</strong> <span class="hp-small hp-muted">· Health Writer</span><div class="hp-small hp-muted">@if($article->published_at)<time datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->format('F j, Y') }}</time><span aria-hidden="true"> · </span>@endif{{ $article->reading_minutes }} min read <span aria-hidden="true">·</span> Educational demo</div></div></div>
+@if($article->cover_path)<img class="hp-article-cover" src="{{ route('articles.cover', $article) }}" alt="Cover illustration for {{ $article->title }}" width="1200" height="600">@else<div class="hp-art hp-article-cover hp-art-{{ ($article->id ?? 0) % 4 }}" aria-hidden="true"><span class="hp-art-orbit"></span><span class="hp-art-leaf hp-art-leaf-one"></span><span class="hp-art-leaf hp-art-leaf-two"></span><span class="hp-art-label">Space to learn. Room to grow.</span></div>@endif</section>
+<div class="hp-container hp-article-grid"><article><aside class="hp-article-disclaimer" aria-label="Educational disclaimer"><strong>A note before you read</strong><p>{{ $article->disclaimer ?: 'This article is an educational demonstration, not medical advice. It has not been clinically reviewed. Consult a qualified healthcare professional for guidance about your circumstances.' }}</p><p>HealthPulse content is not clinically reviewed and cannot replace professional medical advice, diagnosis, or treatment.</p></aside><div class="hp-article-body" id="article-body"><h2 id="article-start" class="sr-only">Article</h2>@foreach($bodyBlocks as $block)@if($block['type'] === 'heading')<h2 id="{{ $block['id'] }}">{{ $block['text'] }}</h2>@else<p>{{ $block['text'] }}</p>@endif
+@endforeach</div><div class="hp-tags" aria-label="Article topics">@foreach($article->tags as $tag)<a href="{{ route('blog.index', ['tag' => $tag->slug]) }}">#{{ $tag->name }}</a>@endforeach</div><div class="hp-article-actions">@auth<form method="POST" action="{{ route('bookmarks.toggle', $article) }}">@csrf<button type="submit" class="hp-button hp-button-outline">{{ !empty($isBookmarked) ? 'Remove saved article' : 'Save / unsave article' }} <span aria-hidden="true">♡</span></button></form>@else<a href="{{ route('login') }}" class="hp-button hp-button-outline">Log in to save <span aria-hidden="true">♡</span></a>@endauth<div class="hp-share"><span>Share this read</span><button type="button" id="share-article" class="hp-text-button">Share ↗</button><button type="button" id="copy-article" class="hp-text-button">Copy link</button><a class="hp-text-button" href="mailto:?subject={{ rawurlencode($article->title) }}&amp;body={{ rawurlencode(route('blog.show', $article->slug)) }}">Email</a></div></div><p id="share-status" class="hp-small" role="status" aria-live="polite"></p>
+<section class="hp-comments" aria-labelledby="comments-heading"><span class="hp-eyebrow">ROOM FOR CONVERSATION</span><h2 id="comments-heading">Your perspective matters</h2><p class="hp-muted">Keep it kind, stay on topic, and do not share sensitive personal or medical information. Comments are reviewed before appearing.</p>@auth<form method="POST" action="{{ route('comments.store', $article) }}" class="hp-comment-form">@csrf<div class="hp-field"><label for="comment-body">Add your comment</label><textarea id="comment-body" name="body" rows="4" required minlength="3" maxlength="2000" placeholder="What stood out to you?">{{ old('body') }}</textarea></div><button class="hp-button" type="submit">Submit for review <span aria-hidden="true">→</span></button></form>@else<div class="hp-info-box"><a class="hp-link" href="{{ route('login') }}">Log in</a> or <a class="hp-link" href="{{ route('register') }}">create an account</a> to join the conversation.</div>@endauth
+<div class="hp-comment-list">@forelse($article->comments->where('approved', true) as $comment)<article class="hp-comment"><div class="hp-comment-heading"><strong>{{ $comment->user?->name ?? 'Community member' }}</strong>@if($comment->created_at)<time datetime="{{ $comment->created_at->toDateString() }}">{{ $comment->created_at->format('M j, Y') }}</time>@endif</div><p>{{ $comment->body }}</p></article>@empty<p class="hp-muted">No approved comments yet. A thoughtful conversation can start with you.</p>@endforelse</div></section></article>
+<aside class="hp-reading-aside"><div class="hp-aside-sticky"><nav class="hp-toc" aria-label="Table of contents"><span class="hp-eyebrow">IN THIS ARTICLE</span><h2>On this page</h2><a href="#article-start">Start reading</a>@foreach($bodyBlocks as $block)@if($block['type'] === 'heading')<a href="#{{ $block['id'] }}">{{ $block['text'] }}</a>@endif
+@endforeach<a href="#comments-heading">Join the conversation</a></nav><div class="hp-info-box"><span class="hp-eyebrow">ONE READ, ONE SMALL STEP</span><h2>Let curiosity lead.</h2><p>There is more than one way to care for your wellbeing. Keep exploring, and find what fits your life.</p><a href="{{ route('blog.index') }}" class="hp-link">Explore the journal →</a></div><div class="hp-info-box hp-aside-tool"><span aria-hidden="true">↗</span><h3>A number, in context.</h3><p>Try our adult BMI calculator and understand its limitations.</p><a class="hp-link" href="{{ route('bmi') }}">Explore the tool →</a></div></div></aside></div>
+@if($related->isNotEmpty())<section class="hp-section hp-container"><div class="hp-section-heading"><div><span class="hp-eyebrow">FOLLOW YOUR CURIOSITY</span><h2>A little more to explore</h2></div><a href="{{ route('blog.index') }}" class="hp-link">All articles →</a></div><div class="hp-card-grid">@foreach($related as $relatedArticle)@include('health.partials.card', ['article' => $relatedArticle])@endforeach</div></section>@endif
+<a class="hp-back-top" id="back-to-top" href="#page-top" aria-label="Back to top">↑ <span>Back to top</span></a>
+@endsection
+@push('scripts')
+<script>
+(() => {
+    const status = document.getElementById('share-status');
+    const url = window.location.origin + window.location.pathname;
+    async function copyLink() {
+        try {
+            if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+            await navigator.clipboard.writeText(url);
+            status.textContent = 'Article link copied.';
+        } catch (_) {
+            status.textContent = 'Copy this article link: ' + url;
+        }
+    }
+    document.getElementById('copy-article').addEventListener('click', copyLink);
+    document.getElementById('share-article').addEventListener('click', async () => {
+        if (!navigator.share) { await copyLink(); return; }
+        try { await navigator.share({title: document.querySelector('.hp-article-header h1').textContent, url}); status.textContent = 'Share dialog completed.'; }
+        catch (error) { if (error.name !== 'AbortError') await copyLink(); }
+    });
+})();
+</script>
+@endpush

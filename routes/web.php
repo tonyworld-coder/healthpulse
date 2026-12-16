@@ -1,0 +1,42 @@
+<?php
+use App\Http\Controllers\{BlogController,AdminController,ProfileController};
+use Illuminate\Support\Facades\Route;
+Route::get('/',[BlogController::class,'home'])->name('home');
+Route::get('/blog',[BlogController::class,'index'])->name('blog.index');
+Route::get('/media/articles/{article}',[BlogController::class,'cover'])->name('articles.cover');
+Route::get('/blog/{slug}',[BlogController::class,'show'])->name('blog.show');
+Route::view('/about','health.about')->name('about');
+Route::view('/bmi','health.bmi')->name('bmi');
+Route::view('/contact','health.contact')->name('contact');
+Route::post('/contact',[BlogController::class,'contact'])->middleware('throttle:5,1')->name('contact.store');
+Route::post('/newsletter',[BlogController::class,'subscribe'])->middleware('throttle:5,1')->name('newsletter.store');
+Route::middleware('auth')->group(function(){
+ Route::get('/dashboard',fn()=>view('dashboard'))->name('dashboard');
+ Route::get('/bookmarks',[BlogController::class,'bookmarks'])->name('bookmarks.index');
+ Route::post('/articles/{article}/comments',[BlogController::class,'comment'])->middleware('throttle:10,1')->name('comments.store');
+ Route::post('/articles/{article}/bookmark',[BlogController::class,'bookmark'])->name('bookmarks.toggle');
+ Route::get('/profile',[ProfileController::class,'edit'])->name('profile.edit');
+ Route::patch('/profile',[ProfileController::class,'update'])->name('profile.update');
+ Route::delete('/profile',[ProfileController::class,'destroy'])->name('profile.destroy');
+});
+Route::prefix('admin')->name('admin.')->middleware(['auth','role:Admin|Editor'])->group(function(){
+ Route::get('/',[AdminController::class,'dashboard'])->name('dashboard');
+ Route::get('/articles',[AdminController::class,'articles'])->name('articles.index');
+ Route::get('/articles/create',[AdminController::class,'create'])->name('articles.create');
+ Route::post('/articles',[AdminController::class,'store'])->name('articles.store');
+ Route::get('/articles/{article}/edit',[AdminController::class,'edit'])->name('articles.edit');
+ Route::patch('/articles/{article}',[AdminController::class,'update'])->name('articles.update');
+ Route::delete('/articles/{article}',[AdminController::class,'destroy'])->name('articles.destroy');
+ Route::get('/topics/{kind}',[AdminController::class,'taxonomies'])->name('taxonomies.index');
+ Route::get('/comments',[AdminController::class,'comments'])->name('comments.index');
+ Route::patch('/comments/{comment}/approve',[AdminController::class,'approve'])->name('comments.approve');
+ Route::delete('/comments/{comment}',[AdminController::class,'deleteComment'])->name('comments.destroy');
+ Route::middleware('role:Admin')->group(function(){
+ Route::post('/topics/{kind}',[AdminController::class,'saveTaxonomy'])->name('taxonomies.store');
+ Route::patch('/topics/{kind}/{id}',[AdminController::class,'saveTaxonomy'])->name('taxonomies.update');
+ Route::delete('/topics/{kind}/{id}',[AdminController::class,'deleteTaxonomy'])->name('taxonomies.destroy');
+ Route::get('/subscribers',[AdminController::class,'subscribers'])->name('subscribers');
+ Route::get('/contacts',[AdminController::class,'contacts'])->name('contacts');
+ });
+});
+require __DIR__.'/auth.php';

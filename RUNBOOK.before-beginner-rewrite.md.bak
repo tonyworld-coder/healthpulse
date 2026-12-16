@@ -1,0 +1,324 @@
+# HealthPulse — Windows Setup and Operations Runbook
+
+Follow these steps in order. Run commands individually in Windows PowerShell and stop if a command fails. This guide does not guarantee that every Windows installation has the same configuration. See the delivery verification report for tests actually performed.
+
+## Start the verified installation on this computer
+
+Dependencies, compiled assets, the application key and demo data are already prepared. The verified runtime uses SQLite; do not overwrite the existing `.env` or rerun setup just to open the site.
+
+```powershell
+Set-Location C:\laragon\www\healthpulse
+.\.tools\php\php.exe artisan serve --host=127.0.0.1 --port=8000
+```
+
+Open http://127.0.0.1:8000 and http://127.0.0.1:8000/admin . Local demo login: `admin@healthpulse.com` / `password123`. The test server was stopped after verification, so start it before opening these addresses.
+
+Verified: 49 automated tests / 212 assertions, successful production frontend build, ten HTTP page checks, browser admin login/logout, mobile navigation and BMI calculation. See `VERIFICATION.md` for scope and limitations.
+
+MySQL was not running at localhost:3306 during verification. The MySQL setup below remains available for a fresh install or a deliberate database switch, but it has not been verified on this machine. Existing Laragon PHP 8.1 is unchanged; `healthpulse.test` is not yet verified. Use the isolated PHP command above for the tested setup. Changing database configuration does not transfer existing SQLite content to MySQL.
+
+## Step 0 — Install everything needed
+
+1. **Git:** download from https://git-scm.com/download/win and enable command-line access during installation. Reopen PowerShell and run `git --version`.
+2. **Laragon:** obtain from https://laragon.org and install to `C:\laragon`. Review current license terms; no purchase is required or authorized by this document. Select/install Apache and MySQL. Laravel 12 requires PHP 8.2 or newer within the supported package constraints; use PHP 8.3 or 8.4 with compatible extensions. PHP 8.1 cannot run this project. Use Laragon → Menu → Tools → Quick add to add a compatible PHP version, then Menu → PHP → Version to select it.
+3. **Composer:** install from https://getcomposer.org using the compatible PHP executable selected above. Reopen the terminal and run `composer --version` and `composer diagnose`.
+4. **Node.js:** install a supported, patched Node.js 24 LTS release from https://nodejs.org. Node.js 20 is end-of-life as of December 2026 and is not recommended for this fresh installation. A compatible supported Node.js 26 installation can also be used. Run `node -v` and `npm -v`.
+5. **VS Code:** install from https://code.visualstudio.com. Enable its command-line option if desired; verify with `code --version`.
+
+Open a new Laragon terminal or a PowerShell terminal with the correct tool directories on PATH. Verify:
+
+```powershell
+where.exe php
+php -v
+php --ini
+php -m
+where.exe composer
+composer --version
+where.exe node
+node -v
+npm -v
+git --version
+```
+
+### PHP extensions
+
+Enable `fileinfo`, `mbstring`, `openssl`, `pdo_mysql`, `pdo_sqlite`, `gd`, `zip`, and `curl`. Laravel also needs Ctype, DOM, Filter, Hash, PCRE, PDO, Session, Tokenizer, and XML; many are built in. Enable Exif for image orientation where available.
+
+Use `php --ini` to identify the loaded configuration. Back up that file, uncomment the existing extension entries, and avoid duplicate declarations. Example entries for extensions provided as DLLs:
+
+```ini
+extension=fileinfo
+extension=mbstring
+extension=openssl
+extension=pdo_mysql
+extension=pdo_sqlite
+extension=gd
+extension=zip
+extension=curl
+```
+
+Confirm `extension_dir` targets the matching PHP distribution. Restart Apache after changing its PHP configuration. CLI PHP and Apache may use different versions/configuration files. Do not download individual DLLs from unofficial sites. If PHP requires a Visual C++ redistributable, use Microsoft: https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist .
+
+## Step 1 — Start Laragon
+
+Open Laragon and click **Start All**. Confirm Apache and MySQL are running. Resolve service errors before continuing. Do not stop unrelated processes just to free a port.
+
+## Step 2 — Open the delivered project
+
+Put the delivered HealthPulse source in `C:\laragon\www\healthpulse`. Do not create a new blank Laravel application over it. On another computer, copy/extract the delivered project source, including both dependency lockfiles and `.env.example`, but not private `.env` credentials or a live database. No public GitHub repository is assumed.
+
+```powershell
+Set-Location C:\laragon\www\healthpulse
+Get-ChildItem -Force
+code .
+```
+
+Confirm `artisan`, `composer.json`, `composer.lock`, `package.json`, `package-lock.json`, `.env.example`, and the app/database/resources/routes/public directories exist. Enter the folder containing `artisan`, not a parent or nested archive folder.
+
+### Existing computer: isolated PHP runtime
+
+This delivery includes a local-only PHP runtime at `.tools\php\php.exe` because the existing system PHP was 8.1. It does not change Apache or global PATH. On this computer, set these PowerShell variables from the project root:
+
+```powershell
+$php = Join-Path $PWD ".tools\php\php.exe"
+& $php -v
+& $php --ini
+& $php C:\laragon\bin\composer\composer.phar --version
+```
+
+For the steps below, replace each `php artisan ...` with `& $php artisan ...`, and each `composer ...` with `& $php C:\laragon\bin\composer\composer.phar ...`. This uses the existing Laragon Composer installation with the compatible project-local PHP runtime; no Composer or npm reinstallation is needed on this computer. Use `npm.cmd` if the PowerShell npm script is blocked. On a fresh computer, install supported PHP and Composer as described in Step 0; `.tools` is local tooling, not a replacement for those installation instructions. The portable CLI runtime is not an Apache module.
+
+## Step 3 — Install PHP packages
+
+```powershell
+composer install
+composer check-platform-reqs
+composer show --direct
+php artisan --version
+```
+
+Use the lockfile. Do not use `--ignore-platform-reqs` or replace installation with `composer update` to hide incompatibilities. If a project script specifically requires `.env`, complete Step 5 early and rerun installation. Do not rerun Breeze scaffolding over the delivered application.
+
+### Packages and their purpose
+
+| Package | Purpose | Verification |
+| --- | --- | --- |
+| laravel/framework | Application framework, routing, validation, database and security services | `composer show laravel/framework` |
+| laravel/breeze | Login, registration and account authentication scaffolding | `composer show laravel/breeze` |
+| spatie/laravel-permission | Admin, Editor and User roles and permission checks | `composer show spatie/laravel-permission` |
+| spatie/laravel-sluggable | Automatic article URL slugs | `composer show spatie/laravel-sluggable` |
+| intervention/image | Resize uploaded cover images using GD | `composer show intervention/image` |
+| laravel/sanctum | Protected API authentication | `composer show laravel/sanctum` |
+| laravel/tinker | Development console | `composer show laravel/tinker` |
+| phpunit/phpunit, mockery/mockery, fakerphp/faker | Automated testing, mocks and test data | `composer show --direct` |
+| laravel/pint | PHP code formatting | `composer show laravel/pint` |
+| nunomaduro/collision | Development error/test output | `composer show nunomaduro/collision` |
+| laravel/pail, laravel/sail | Scaffold development utilities; not required for the Windows serve workflow | `composer show --direct` |
+| tailwindcss, @tailwindcss/forms, postcss, autoprefixer | Tailwind 3 responsive styles, form styling and CSS processing | `npm ls --depth=0` |
+| alpinejs | Interactive navigation and frontend controls | `npm ls --depth=0` |
+| @tailwindcss/vite | Retained scaffold dependency; the verified build uses Tailwind 3/PostCSS | `npm ls --depth=0` |
+| vite, laravel-vite-plugin | Build browser CSS/JavaScript assets | `npm ls --depth=0` |
+| axios, concurrently | Browser HTTP utility and development process tooling | `npm ls --depth=0` |
+
+The installed manifests and lockfiles are authoritative if scaffolding adds further frontend dependencies.
+
+## Step 4 — Install and build JavaScript/CSS
+
+Run separately, including on Windows PowerShell 5.1:
+
+```powershell
+npm install
+npm run build
+Test-Path public\build\manifest.json
+```
+
+Expected: installation/build complete successfully and the manifest check returns `True`. Keep `package-lock.json`. Use `npm ci` for repeatable installs when the delivered lockfile matches `package.json`. Do not force dependency conflicts. If the build needs environment values, complete Step 5 before rebuilding. Never put secrets in browser-visible `VITE_*` variables.
+
+## Step 5 — Create the environment file
+
+Do not overwrite an existing environment:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Keep `.env` private and out of Git.
+
+## Step 6 — Generate the application key
+
+For a new installation with an empty `APP_KEY`:
+
+```powershell
+php artisan key:generate
+```
+
+Do not regenerate an existing application key while troubleshooting or upgrading.
+
+## Step 7 — Create the database
+
+Laragon does not always include phpMyAdmin. If needed, add it through **Menu → Tools → Quick add → phpmyadmin**, choosing a release compatible with the selected PHP version. Open the database interface and create `healthpulse` with utf8mb4 encoding. Alternatively, use Laragon terminal:
+
+```powershell
+mysql -u root -p
+```
+
+Enter the existing local password, or press Enter only if the fresh local installation uses a blank password. Run at the MySQL prompt:
+
+```sql
+CREATE DATABASE IF NOT EXISTS healthpulse CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+SHOW DATABASES LIKE 'healthpulse';
+EXIT;
+```
+
+Do not reset another database account or erase existing databases to match this guide.
+
+## Step 8 — Configure the environment
+
+Edit existing keys rather than appending duplicates:
+
+```dotenv
+APP_NAME=HealthPulse
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=healthpulse
+DB_USERNAME=root
+DB_PASSWORD=
+MAIL_MAILER=log
+```
+
+Use the actual local port/password. Blank-password root is a local-development example only. Preserve the delivered cache/session/filesystem settings.
+
+```powershell
+php artisan config:clear
+```
+
+The log mailer records mail locally rather than sending it. Contact and newsletter forms save records; saving records does not send newsletter campaigns.
+
+## Step 9 — Migrate and seed
+
+Confirm `.env` targets the intended local database:
+
+```powershell
+php artisan migrate --seed
+php artisan migrate:status
+```
+
+Expected demo data: seven health categories, eight tags and twelve sample articles. The requested local demonstration account is:
+
+- Email: `admin@healthpulse.com`
+- Password: `password123`
+
+Use these credentials only for local demonstration. Change the password before exposing the site. Never run demo seeds in production. Do not use `migrate:fresh` on valuable data: it drops tables. Sample content is educational, not personalized medical advice or evidence of medical review.
+
+## Step 10 — Create the public storage link
+
+```powershell
+php artisan storage:link
+```
+
+Expected: `public\storage` points to `storage\app\public`. Preserve uploaded files. HealthPulse article covers instead use private local storage and `/media/articles/{article}` with publication/role checks, so the public storage link is not required for those covers. Do not move private covers into public storage. For Windows permission errors, inspect the existing link, use permitted Developer Mode or elevate only this command when required. Never delete `storage\app\public` as a link repair.
+
+## Step 11 — Run and open the site
+
+```powershell
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Keep the terminal open. Homepage: http://127.0.0.1:8000 . Login: http://127.0.0.1:8000/login . Admin dashboard after authorized login: http://127.0.0.1:8000/admin . Stop the development server with Ctrl+C.
+
+On this computer, with the isolated runtime selected above:
+
+```powershell
+& $php artisan serve --host=127.0.0.1 --port=8000
+```
+
+The provided `start.ps1` also selects the local runtime and checks dependencies/assets first. Run it only if permitted by your PowerShell policy; do not disable protections to run the helper.
+
+For http://healthpulse.test, configure/verify Laragon’s virtual host document root is **C:\laragon\www\healthpulse\public**, not the project root. Back up existing virtual-host configuration before narrow changes. Reload Laragon, set `APP_URL=http://healthpulse.test`, then run `php artisan config:clear`. Apache must use a compatible PHP runtime too. Use one hostname consistently during login.
+
+## Everyday use and verification
+
+Sign in with an authorized Admin account. Open the administration dashboard, choose Articles, create a title/excerpt/body, select category/tags, upload a permitted cover image, and save a draft. Review it before publishing. Confirm published content appears publicly and drafts do not. Manage categories, tags and comment approval through the admin screens. Check contact messages and subscribers in their management screens.
+
+Register a normal User to test comments and bookmarks. A normal account must not gain Admin/Editor privileges through registration. Pending comments should remain unpublished until approved. BMI is an adult screening aid, not a diagnosis; it is not intended for children, and individual interpretation belongs with a qualified clinician.
+
+```powershell
+composer check-platform-reqs
+php artisan about
+php artisan route:list
+php artisan migrate:status
+```
+
+Before `php artisan test`, inspect `phpunit.xml` and any `.env.testing`: tests must use an isolated disposable database, never live data.
+
+```powershell
+php artisan test
+npm run build
+```
+
+- [ ] Homepage and public pages load; search, category/tag filters and pagination work.
+- [ ] Login/register/logout work; unauthorized accounts cannot access admin operations.
+- [ ] Drafts remain private; article create/edit/publish/unpublish and image uploads work.
+- [ ] Comments require moderation; bookmarks belong to the signed-in user.
+- [ ] Contact/subscriber records persist and duplicate subscriptions are handled.
+- [ ] BMI validates inputs; mobile navigation and keyboard controls work.
+- [ ] Review application logs without sharing private data.
+
+## Common errors and fixes
+
+| Problem | Check and fix |
+| --- | --- |
+| php not recognized / wrong PHP | Run `where.exe php`; reopen a Laragon terminal or select the correct PHP directory. Preserve existing PATH entries. PHP 8.1 is too old. |
+| composer not found | Reopen the terminal; run `where.exe composer`; repair Composer installation selecting compatible PHP. |
+| Extension missing / could not find driver | Run `php --ini`, `php -m`, `composer check-platform-reqs`; enable the matching DLL in the configuration actually used. Check pdo_mysql for MySQL, pdo_sqlite for tests, GD for images. |
+| Port 8000 in use | Use `php artisan serve --host=127.0.0.1 --port=8001`; adjust APP_URL and clear configuration. Do not kill unknown processes. |
+| SQLSTATE access denied / refused | Start MySQL; verify host, port, database, username/password using the MySQL console; correct .env then `php artisan config:clear`. Do not reset shared root credentials. |
+| npm errors | Check supported Node/npm versions and first error; retain lockfile. Use `npm.cmd install` / `npm.cmd run build` if PowerShell blocks npm.ps1. Do not disable TLS or force incompatible dependencies. |
+| storage link error | Inspect public/storage; enable allowed Windows symlink support or elevate only link creation. Preserve actual files and uploads. |
+| Vite manifest not found | Run `npm run build` from project root; confirm public/build/manifest.json. Remove only an obsolete public/hot marker after confirming no dev server is intended. |
+| Styles or image missing | Check the asset build, APP_URL and public webroot. Article covers are private: check the media route, article publication status or authorized editorial login, and the private stored file; a draft cover is intentionally unavailable to public visitors. |
+| Page expired / 419 | Reload the form; use the same hostname; check sessions/cookies and APP_KEY. Never disable CSRF protection. |
+| Environment changes ignored | Run `php artisan config:clear`; restart the development server. |
+| Password reset email absent | Local MAIL_MAILER=log writes reset messages to configured logs, usually storage/logs/laravel.log; real delivery requires tested SMTP/mail configuration. |
+
+## Deploy to live hosting
+
+1. Choose hosting compatible with locked PHP/extensions and a proper web server. This guide does not authorize purchasing hosting. Test a staging environment first.
+2. Back up the database, uploads and private environment/key material. Preserve them across releases.
+3. Set webroot to `public`; enable HTTPS. Never expose `.env`, vendor internals or the project root.
+4. Provision a restricted database user and production credentials. Set `APP_ENV=production`, `APP_DEBUG=false` and HTTPS `APP_URL`. Preserve the production APP_KEY on updates; generate it only for a genuinely new installation.
+5. Remove/secure all known demo accounts before public access. Do not run local demo seeds. Configure and test real mail transport for resets.
+6. Build the release from its lockfiles:
+
+```powershell
+composer install --no-dev --prefer-dist --optimize-autoloader
+composer check-platform-reqs --no-dev
+npm ci
+npm run build
+```
+
+7. Give only the web-process identity the needed write permissions to `storage` and `bootstrap/cache`; preserve persistent uploaded media. Create the storage link.
+8. After backup and migration review, run:
+
+```powershell
+php artisan migrate --force
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+9. Verify public pages, login, permissions, uploads/forms and logs. Use a production web server, never `artisan serve`. Configure queue workers or scheduling only when actual application jobs require them.
+10. Keep framework, PHP, Node and package security updates current through tested releases. Code rollback alone does not reverse database migrations. Laravel 12 security support is scheduled to end February 24, 2027; plan an upgrade before that date.
+
+## Official references
+
+- Laravel installation/deployment: https://laravel.com/docs/12.x/installation and https://laravel.com/docs/12.x/deployment
+- Laragon operations: https://laragon.org/docs/operations
+- Composer: https://getcomposer.org/doc/03-cli.md
+- Node release schedule: https://github.com/nodejs/Release
+- PHP Windows: https://windows.php.net
+- Adult BMI context: https://www.cdc.gov/bmi/adult-calculator/index.html

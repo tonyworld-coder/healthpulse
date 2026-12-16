@@ -1,0 +1,31 @@
+BACKUP=C:\laragon\www\healthpulse\.openclaw\tmp/healthpulse-before-part-b-20261216-023057.sqlite
+{
+    "driver": "sqlite",
+    "database": "C:\\laragon\\www\\healthpulse\\database\\database.sqlite",
+    "integrity": "ok",
+    "counts": {
+        "article_tag": 28,
+        "articles": 13,
+        "bookmarks": 0,
+        "cache": 0,
+        "cache_locks": 0,
+        "categories": 7,
+        "comments": 0,
+        "contacts": 0,
+        "failed_jobs": 0,
+        "job_batches": 0,
+        "jobs": 0,
+        "migrations": 6,
+        "model_has_permissions": 0,
+        "model_has_roles": 1,
+        "password_reset_tokens": 0,
+        "permissions": 0,
+        "personal_access_tokens": 0,
+        "role_has_permissions": 0,
+        "roles": 3,
+        "sessions": 12,
+        "subscribers": 0,
+        "tags": 8,
+        "users": 1
+    }
+}
