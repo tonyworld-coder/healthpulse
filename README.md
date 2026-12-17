@@ -4,7 +4,7 @@ A real Laravel 12 educational health journal, with Blade, Breeze authentication,
 
 ## Requirements
 
-This Windows setup requires **PHP 8.4.28** at `.tools/php/php.exe`, Composer 2, Node 24 LTS or a compatible newer release, npm, and MySQL 8 or SQLite. PHP extensions: ctype, curl, dom, fileinfo, filter, gd, hash, intl, mbstring, openssl, pcre, PDO, session, tokenizer, xml, zip, and pdo_mysql or pdo_sqlite. See RUNBOOK.md for the full Windows/Laragon walkthrough.
+This Windows setup requires **PHP 8.4.28** at `.tools/php/php.exe`, Composer 2, Node 22 LTS (tested on v22.24.0) or 24 LTS or a compatible newer release, npm, and MySQL 8 or SQLite. PHP extensions: ctype, curl, dom, fileinfo, filter, gd, hash, intl, mbstring, openssl, pcre, PDO, session, tokenizer, xml, zip, and pdo_mysql or pdo_sqlite. See RUNBOOK.md for the full Windows/Laragon walkthrough.
 
 ## Existing installation: start without changing data
 
